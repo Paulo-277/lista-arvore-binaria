@@ -40,6 +40,50 @@ public class ArvoreBinaria {
             }
         }
     }
+    //Percorrer:
+    //In-Order
+    //Metodo externo
+    public void inOrder(){
+        inOrder(raiz);
+    }
+    //Metodo recursivo
+    public void inOrder(No atual){
+        if(atual != null){
+            inOrder(atual.getEsquerda());
+            System.out.print(atual.getDado() + " ");
+            inOrder(atual.getDireita());
+        }
+    }
+
+    //Pre-Order
+    //Metodo externo
+    public void preOrder(){
+        preOrder(raiz);
+    }
+    //Metodo recursivo
+    public void preOrder(No atual){
+        if(atual != null){
+            System.out.print(atual.getDado() + " ");
+            preOrder(atual.getEsquerda());
+            preOrder(atual.getDireita());
+        }
+    }
+
+    //Post-Order
+    //Metodo externo
+    public void postOrder(){
+        postOrder(raiz);
+    }
+    //Metodo recursivo
+    public void postOrder(No atual){
+        if(atual != null){
+            postOrder(atual.getEsquerda());
+            postOrder(atual.getDireita());
+            System.out.print(atual.getDado() + " ");
+        }
+    }
+
+    //Busca
     public void busca(int dado){
         No atual = raiz;
         while(atual != null){
@@ -80,18 +124,86 @@ public class ArvoreBinaria {
     }
     //metodo recursivo
     public int altura(No atual){
-
         if(atual == null){
             return 0;
         }
         //define variávis que vão chamar o propio metodo
         int esquerda = altura(atual.getEsquerda());
         int direita = altura(atual.getDireita());
-
         if(esquerda > direita){
             return 1 + esquerda;
         }else{
             return 1 + direita;
+        }
+    }
+
+    //REMOVER
+    //Metodo externo
+    public void remover(int dado){
+        raiz = remover(raiz, dado);
+    }
+    //Metodo recursivo
+    private No remover(No atual, int dado){
+        if(atual == null){
+            return null;
+        }
+        if(dado < atual.getDado()){
+            atual.setEsquerda(
+                    remover(atual.getEsquerda(), dado)
+            );
+        }else if(dado > atual.getDado()){
+            atual.setDireita(
+                    remover(atual.getDireita(), dado)
+            );
+        }else{
+            //Se folha
+            if(atual.getEsquerda() == null &&
+                    atual.getDireita() == null){
+
+                return null;
+            }
+            //1 filho (direita)
+            if(atual.getEsquerda() == null){
+                return atual.getDireita();
+            }
+            //1 filho (esquerda)
+            if(atual.getDireita() == null){
+                return atual.getEsquerda();
+            }
+            //2 filhos
+            No menor = menorValor(atual.getDireita());
+            atual.setDado(menor.getDado());
+            atual.setDireita(
+                    remover(atual.getDireita(),
+                            menor.getDado())
+            );
+        }
+
+        return atual;
+    }
+
+    //Auxiliar do remover (pega menor da direita
+    private No menorValor(No atual){
+        while(atual.getEsquerda() != null){
+            atual = atual.getEsquerda();
+        }
+        return atual;
+    }
+
+    //exibir estrutura da árvore
+    //Metodo externo
+    public void mostrarArvore(){
+        mostrarArvore(raiz, 0);
+    }
+    //Metodo recursivo
+    private void mostrarArvore(No atual, int nivel){
+        if(atual != null){
+            mostrarArvore(atual.getDireita(), nivel + 1);
+            for(int i = 0; i < nivel; i++){
+                System.out.print("    ");
+            }
+            System.out.println(atual.getDado());
+            mostrarArvore(atual.getEsquerda(), nivel + 1);
         }
     }
 }
