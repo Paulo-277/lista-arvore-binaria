@@ -44,5 +44,7 @@ public class Main {
         System.out.println("A Árvore:");
         arvore1.mostrarArvore();
         System.out.println("\n");
+
+        System.out.println(":]");
     }
 }
